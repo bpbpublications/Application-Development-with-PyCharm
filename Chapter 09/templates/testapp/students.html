@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>testapp</title>
+        <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+        <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" />
+    </head>
+    <body>
+        <h1>Students:</h1>
+        <table>
+            <thead>
+                <th>Full name</th>
+                <th>Grade</th>
+                <th>Gender</th>
+              </thead>
+            {% for student in student_list %}
+            <tr>
+                <td>
+                    <a align="right" href="{{ student.student_id }}/delete">
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
+                    &emsp;&emsp;
+                    <a href="{{ student.student_id }}">
+                        {{ student.fullname }}
+                    </a>
+                </td>
+                <td>{{ student.grade }}</td>
+                <td>{{ student.gender }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    <a href="add/">
+        <button>Add Student</button>
+    </a>
+    </body>
+</html>
